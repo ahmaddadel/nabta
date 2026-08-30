@@ -5,11 +5,14 @@ abstract class AppTheme {
    static ThemeData lightTheme = ThemeData(
      appBarTheme: AppBarTheme(
        centerTitle: true,
-       color: AppColors.white,
+       color: AppColors.mainColor,
        titleTextStyle: TextStyle(
-         color: AppColors.mainColor,
+         color: AppColors.white,
           fontSize: 22,
          fontWeight: FontWeight.bold
+       ),
+       iconTheme: IconThemeData(
+         color: AppColors.white
        )
      ),
      scaffoldBackgroundColor: AppColors.backgroundColor

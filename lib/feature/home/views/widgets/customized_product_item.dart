@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:nabta/core/resources/app_assets.dart';
 import 'package:nabta/core/resources/app_colors.dart';
 
 class CustomizedProductItem extends StatelessWidget {
@@ -61,7 +60,7 @@ class CustomizedProductItem extends StatelessWidget {
             Container(
               margin: EdgeInsets.symmetric(horizontal: 10.w),
               child: Text(
-                "$name",
+                name,
                 textDirection: TextDirection.rtl,
                 style: TextStyle(color: AppColors.mainColor, fontSize: 16.sp),
               ),

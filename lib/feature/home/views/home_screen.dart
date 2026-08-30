@@ -5,6 +5,7 @@ import 'package:nabta/core/resources/app_colors.dart';
 import 'package:nabta/feature/home/views/widgets/customized_category_item.dart';
 import 'package:nabta/feature/home/views/widgets/customized_home_card.dart';
 import 'package:nabta/feature/home/views/widgets/customized_product_item.dart';
+import 'package:nabta/feature/product_details/views/screen/product_details.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -13,9 +14,12 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("نبتة"),
-        leading: Icon(Icons.shopping_cart),
-        actions: [Icon(Icons.add_alert_sharp)],
+        backgroundColor: AppColors.mainColor,
+        title: Text("نبتة",style: TextStyle(
+          color: AppColors.white
+        ),),
+        leading: Icon(Icons.shopping_cart, color: AppColors.white,),
+        actions: [Icon(Icons.add_alert_sharp, color: AppColors.white,)],
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 16.w),
@@ -73,18 +77,28 @@ class HomeScreen extends StatelessWidget {
                 ),
                 itemBuilder: (context, index) {
                   final product = DummyData.products[index];
-                  return CustomizedProductItem(
+                  return InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ProductDetails(),
+                        ),
+                      );
+                    },
+                    child: CustomizedProductItem(
                       name: product["name"],
                       image: product["image"],
                       price: product["price"],
-                      rate: product["rating"],);
+                      rate: product["rating"],
+                    ),
+                  );
                 },
               ),
             ),
           ],
         ),
       ),
-
     );
   }
 }
